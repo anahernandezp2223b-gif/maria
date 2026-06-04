@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Sabor Que Nos Une | Comedor Social Interactivo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-grad: linear-gradient(135deg, #7A3B5C 0%, #4A1E35 100%);
+            --accent-grad: linear-gradient(135deg, #FF7E47 0%, #D96B43 100%);
+            --foda-f: #00b894;
+            --foda-o: #0984e3;
+            --foda-d: #e17055;
+            --foda-a: #d63031;
+            --card-shadow: 0 15px 35px rgba(74, 30, 53, 0.12);
+            --hover-shadow: 0 25px 50px rgba(74, 30, 53, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f5eff2;
+            color: #2b1b24;
+            overflow-x: hidden;
+            padding-bottom: 60px;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* ----------------------------------------------------
+           FONDO ANIMADO CON DIBUJOS DE COCINA CON MOVIMIENTO
+           ---------------------------------------------------- */
+        .background-animation-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 50%, #fdfbfd 0%, #ede4e9 100%);
+        }
+
+        /* Elementos flotantes individuales */
+        .cooking-element {
+            position: absolute;
+            color: rgba(122, 59, 92, 0.08); /* Color morado traslúcido muy estético */
+            fill: currentColor;
+            animation: floatAround 25s infinite linear;
+            bottom: -80px;
+        }
+
+        /* Diferentes trayectorias y velocidades para el dinamismo juvenil */
+        .cooking-element:nth-child(1) { left: 10%; width: 60px; height: 60px; animation-duration: 18s; animation-delay: 0s; }
+        .cooking-element:nth-child(2) { left: 25%; width: 80px; height: 80px; animation-duration: 26s; animation-delay: 3s; color: rgba(217, 107, 67, 0.08); }
+        .cooking-element:nth-child(3) { left: 40%; width: 50px; height: 50px; animation-duration: 22s; animation-delay: 7s; }
+        .cooking-element:nth-child(4) { left: 55%; width: 75px; height: 75px; animation-duration: 30s; animation-delay: 2s; color: rgba(217, 107, 67, 0.07); }
+        .cooking-element:nth-child(5) { left: 70%; width: 55px; height: 55px; animation-duration: 20s; animation-delay: 12s; }
+        .cooking-element:nth-child(6) { left: 85%; width: 90px; height: 90px; animation-duration: 28s; animation-delay: 5s; }
+        .cooking-element:nth-child(7) { left: 15%; width: 70px; height: 70px; animation-duration: 24s; animation-delay: 10s; }
+        .cooking-element:nth-child(8) { left: 65%; width: 65px; height: 65px; animation-duration: 19s; animation-delay: 15s; color: rgba(217, 107, 67, 0.08); }
+
+        @keyframes floatAround {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* BARRA DE NAVEGACIÓN PREMIUM */
+        header {
+            background: var(--primary-grad);
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(74, 30, 53, 0.2);
+            border-bottom: 3px solid #FF7E47;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .brand {
+            color: #ffffff;
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .brand span {
+            background: var(--accent-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* BOTONES JUVENILES CON EFECTO CLICK */
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: #ffffff;
+            padding: 12px 24px;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn.active {
+            background: var(--accent-grad);
+            color: white;
+            box-shadow: 0 8px 20px rgba(217, 107, 67, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* CONTENEDOR DE PÁGINAS */
+        .main-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-section {
+            display: none;
+            animation: slideFadeIn 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        .page-section.active-section {
+            display: block;
+        }
+
+        @keyframes slideFadeIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* LOGO CON ANIMACIÓN DE GIRO Y PULSO CONTINUO */
+        .logo-center-wrapper {
+            position: relative;
+            width: 340px;
+            height: 340px;
+            margin: 40px auto;
+        }
+
+        .logo-glow-effect {
+            position: absolute;
+            top: -10px; left: -10px; right: -10px; bottom: -10px;
+            background: var(--accent-grad);
+            border-radius: 50%;
+            filter: blur(30px);
+            opacity: 0.4;
+            animation: logoGlowPulse 2.5s infinite alternate;
+        }
+
+        .logo-main-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-grad);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 8px solid #ffffff;
+            box-shadow: 0 20px 45px rgba(74, 30, 53, 0.4);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            animation: subtleTilt 6s infinite ease-in-out;
+        }
+
+        @keyframes logoGlowPulse {
+            0% { transform: scale(0.93); opacity: 0.3; }
+            100% { transform: scale(1.06); opacity: 0.6; }
+        }
+
+        @keyframes subtleTilt {
+            0% { transform: rotate(-3deg) translateY(0); }
+            50% { transform: rotate(3deg) translateY(-10px); }
+            100% { transform: rotate(-3deg) translateY(0); }
+        }
+
+        .logo-txt-1 { font-family: 'Georgia', serif; font-size: 38px; font-style: italic; font-weight: bold; color: #FF7E47; text-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .logo-txt-2 { font-size: 20px; font-weight: 600; text-transform: lowercase; margin: 2px 0; letter-spacing: 3px; opacity: 0.9; }
+        .logo-txt-3 { font-size: 52px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; line-height: 0.85; background: linear-gradient(to bottom, #ffffff, #f2e2ea); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .logo-bar { width: 65%; height: 4px; background: var(--accent-grad); margin: 15px 0; border-radius: 10px; }
+        .logo-tag-badge { background-color: #ffffff; color: #4A1E35; padding: 6px 16px; font-size: 11px; font-weight: 800; border-radius: 30px; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+
+        .hero-title-big {
+            font-size: 42px;
+            font-weight: 900;
+            text-align: center;
+            background: var(--primary-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle-text {
+            font-size: 19px;
+            text-align: center;
+            color: #5d4854;
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        /* TARJETAS DE ESTILO CRISTAL REFORZADAS */
+        .premium-glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .premium-glass-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--hover-shadow);
+            background: #ffffff;
+        }
+
+        .main-heading-decor {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .main-heading-decor h2 {
+            font-size: 34px;
+            font-weight: 900;
+            color: #4A1E35;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .main-heading-decor h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 15%; width: 70%; height: 6px;
+            background: var(--accent-grad);
+            border-radius: 10px;
+        }
+
+        /* FILOSOFÍA GRID */
+        .grid-layout-3x {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 30px;
+        }
+
+        .icon-box-3d {
+            width: 75px;
+            height: 75px;
+            border-radius: 20px;
+            background: var(--accent-grad);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            color: white;
+            box-shadow: 0 8px 20px rgba(217, 107, 67, 0.3);
+            transform: rotate(-5deg);
+            transition: transform 0.3s;
+        }
+
+        .premium-glass-card:hover .icon-box-3d {
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        /* ORGANIGRAMA ESTILO CONTROL PANEL */
+        .org-dashboard {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 45px 25px;
+            border-radius: 28px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+        }
+
+        .org-ceo-card {
+            background: var(--primary-grad);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            display: inline-block;
+            min-width: 320px;
+            box-shadow: 0 15px 30px rgba(74, 30, 53, 0.25);
+            border-bottom: 6px solid #FF7E47;
+        }
+
+        .org-grid-panels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .org-panel-node {
+            background: white;
+            border: 2px solid rgba(74, 30, 53, 0.08);
+            border-radius: 20px;
+            padding: 25px 15px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+        }
+
+        .org-panel-node:hover {
+            border-color: #FF7E47;
+            transform: scale(1.04) translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+        }
+
+        .org-tag-role {
+            background: rgba(217, 107, 67, 0.12);
+            color: #D96B43;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 5px 14px;
+            border-radius: 30px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        /* FODA DE IMPACTO GAMER */
+        .foda-panel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .foda-neon-box {
+            border-radius: 24px;
+            padding: 30px;
+            color: white;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .foda-neon-box:hover {
+            transform: translateY(-5px) scale(1.02);
+        }
+
+        .foda-neon-box.f { background: linear-gradient(135deg, #00b894 0%, #009473 100%); box-shadow: 0 10px 25px rgba(0, 184, 148, 0.3); }
+        .foda-neon-box.o { background: linear-gradient(135deg, #0984e3 0%, #076bba 100%); box-shadow: 0 10px 25px rgba(9, 132, 227, 0.3); }
+        .foda-neon-box.d { background: linear-gradient(135deg, #e17055 0%, #c85337 100%); box-shadow: 0 10px 25px rgba(225, 112, 85, 0.3); }
+        .foda-neon-box.a { background: linear-gradient(135deg, #d63031 0%, #b31d1d 100%); box-shadow: 0 10px 25px rgba(214, 48, 49, 0.3); }
+
+        .foda-neon-box h3 {
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 3px solid rgba(255,255,255,0.25);
+            padding-bottom: 6px;
+        }
+
+        .foda-neon-box ul { padding-left: 18px; }
+        .foda-neon-box li { font-size: 14px; margin-bottom: 10px; font-weight: 500; line-height: 1.5; }
+
+        /* SUSTENTABILIDAD Y DONADORES */
+        .flex-donors {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .card-donor-neon {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            flex: 1;
+            min-width: 240px;
+            box-shadow: var(--card-shadow);
+            border-bottom: 6px solid #4A1E35;
+            font-size: 22px;
+            font-weight: 900;
+            color: #4A1E35;
+            transition: transform 0.3s;
+        }
+
+        .card-donor-neon:hover { transform: scale(1.05); }
+        .card-donor-neon.sm { border-color: #FF7E47; color: #FF7E47; }
+        .card-donor-neon.p22 { border-color: #0984e3; color: #0984e3; }
+
+        /* INTERFAZ DE MENÚ MULTIPANEL JUVENIL */
+        .pill-tabs-container {
+            display: flex;
+            background: rgba(74, 30, 53, 0.08);
+            padding: 8px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            justify-content: space-between;
+            gap: 5px;
+            backdrop-filter: blur(5px);
+        }
+
+        .pill-tab-btn {
+            background: transparent;
+            border: none;
+            flex: 1;
+            padding: 14px 15px;
+            font-weight: 700;
+            color: #4A1E35;
+            cursor: pointer;
+            border-radius: 40px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pill-tab-btn.active-pill {
+            background: var(--primary-grad);
+            color: white;
+            box-shadow: 0 6px 20px rgba(74, 30, 53, 0.3);
+        }
+
+        .panel-menu-block {
+            display: none;
+        }
+
+        .panel-menu-block.active-panel-block {
+            display: block;
+            animation: zoomFadeIn 0.4s ease forwards;
+        }
+
+        @keyframes zoomFadeIn {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .food-item-premium-card {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: var(--card-shadow);
+            border-left: 8px solid #D96B43;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .food-item-premium-card:hover {
+            transform: scale(1.01) translateX(5px);
+        }
+
+        .food-item-premium-card.lunch-theme { border-left-color: #7A3B5C; }
+
+        .time-floating-tag {
+            position: absolute;
+            top: 25px; right: 30px;
+            background: var(--primary-grad);
+            color: white;
+            padding: 5px 16px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 30px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .food-item-premium-card.lunch-theme .time-floating-tag {
+            background: var(--accent-grad);
+        }
+
+        .lbl-category {
+            font-size: 11px;
+            font-weight: 800;
+            color: #D96B43;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            letter-spacing: 1.5px;
+        }
+
+        .food-item-premium-card.lunch-theme .lbl-category { color: #7A3B5C; }
+
+        .food-main-name {
+            font-size: 24px;
+            font-weight: 900;
+            color: #2b1b24;
+            margin-bottom: 10px;
+        }
+
+        .food-desc-p {
+            font-size: 15px;
+            color: #66555E;
+            line-height: 1.6;
+        }
+
+        .badge-user-request {
+            background: #fff3ed;
+            border: 1px dashed #FF7E47;
+            padding: 10px 18px;
+            border-radius: 12px;
+            margin-top: 15px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #d95d2b;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        footer {
+            background: #2b1b24;
+            color: #b09ba7;
+            text-align: center;
+            padding: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 60px;
+            border-top: 5px solid #FF7E47;
+        }
+
+        /* RESPONSIVIDAD COMPLETA */
+        @media (max-width: 768px) {
+            .hero-title-big { font-size: 32px; }
+            .logo-center-wrapper { width: 280px; height: 280px; }
+            .logo-txt-3 { font-size: 42px; }
+            .logo-txt-1 { font-size: 32px; }
+            .pill-tabs-container { flex-direction: column; border-radius: 20px; padding: 10px; }
+            .pill-tab-btn { padding: 10px; font-size: 13px; }
+            .time-floating-tag { position: static; display: inline-block; margin-top: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CONTENEDOR DEL FONDO ANIMADO CON DIBUJOS DE COCINA -->
+    <div class="background-animation-container">
+        <!-- SVG 1: Gorro de Cocinero -->
+        <svg class="cooking-element" viewBox="0 0 24 24"><path d="M12 2A5 5 0 0 0 7 7c0 .72.16 1.4.43 2H6a3 3 0 0 0-3 3v2h18v-2a3 3 0 0 0-3-3h-1.43c.27-.6.43-1.28.43-2a5 5 0 0 0-5-5zm-7 14h14v3H5v-3z"/></svg>
+        <!-- SVG 2: Cubiertos Cuchara y Tenedor Cruzados -->
+        <svg class="cooking-element" viewBox="0 0 24 24"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm8-7c-2.76 0-5 2.24-5 5v5h3v10h2V2s0 0 0 0z"/></svg>
+        <!-- SVG 3: Sartén con comida -->
+        <svg class="cooking-element" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z" style="display:none;"/><path d="M22 11h-3.14c-.45-2.26-2.22-4-4.48-4.43V3h-2v3.57C10.12 7 8.35 8.74 7.9 11H2v2h5.9c.45 2.26 2.22 4 4.48 4.43V21h2v-4.57c2.26-.43 4.03-2.17 4.48-4.43H22v-2z"/></svg>
+        <!-- SVG 4: Plato de Comida Caliente Humeante -->
+        <svg class="cooking-element" viewBox="0 0 24 24"><path d="M2 19h20v2H2v-2zm12-4H10c-3.31 0-6-2.69-6-6h16c0 3.31-2.69 6-6 6zM8 3c0 1.1.9 2 2 2s2-.9 2-2H8zm4 0c0 1.1.9 2 2 2s2-.9 2-2h-4z"/></svg>
+        <!-- SVG 5: Batidor de Globo -->
+        <svg class="cooking-element" viewBox="0 0 24 24"><path d="M12 2C8.69 2 6 4.69 6 8v4c0 3.31 2.69 6 6 6s6-2.69 6-6V8c0-3.31-2.69-6-6-6zm1 10h-2V5h2v7z"/></svg>
+        <!-- Repetición para densidad del fondo flotante -->
+        <svg class="cooking-element" viewBox="0 0 24 24"><path d="M12 2A5 5 0 0 0 7 7c0 .72.16 1.4.43 2H6a3 3 0 0 0-3 3v2h18v-2a3 3 0 0 0-3-3h-1.43c.27-.6.43-1.28.43-2a5 5 0 0 0-5-5zm-7 14h14v3H5v-3z"/></svg>
+        <svg class="cooking-element" viewBox="0 0 24 24"><path d="M2 19h20v2H2v-2zm12-4H10c-3.31 0-6-2.69-6-6h16c0 3.31-2.69 6-6 6z"/></svg>
+        <svg class="cooking-element" viewBox="0 0 24 24"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7z"/></svg>
+    </div>
+
+    <header>
+        <div class="nav-container">
+            <div class="brand">El Sabor <span>Que Nos Une</span></div>
+            <nav>
+                <button class="nav-btn active" onclick="changeTab('tab-inicio', this)">Inicio</button>
+                <button class="nav-btn" onclick="changeTab('tab-intro', this)">Proyecto</button>
+                <button class="nav-btn" onclick="changeTab('tab-filosofia', this)">Filosofía</button>
+                <button class="nav-btn" onclick="changeTab('tab-org', this)">Organigrama</button>
+                <button class="nav-btn" onclick="changeTab('tab-foda', this)">FODA</button>
+                <button class="nav-btn" onclick="changeTab('tab-donantes', this)">Donadores</button>
+                <button class="nav-btn" onclick="changeTab('tab-menu', this)">Menús</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-container">
+
+        <!-- PÁGINA 1: INICIO -->
+        <section id="tab-inicio" class="page-section active-section">
+            <div class="logo-center-wrapper">
+                <div class="logo-glow-effect"></div>
+                <div class="logo-main-body">
+                    <div class="logo-txt-1">el Sabor</div>
+                    <div class="logo-txt-2">que nos</div>
+                    <div class="logo-txt-3">une</div>
+                    <div class="logo-bar"></div>
+                    <div class="logo-tag-badge">Comedor Comunitario</div>
+                </div>
+            </div>
+            <h1 class="hero-title-big">¡La Unión tiene Sabor!</h1>
+            <p class="hero-subtitle-text">Transformamos donaciones del supermercado y del plantel en platillos llenos de amor y dignidad para quienes más lo necesitan.</p>
+            <button class="btn-gradient" onclick="document.querySelectorAll('.nav-btn')[1].click()">Ver Introducción</button>
+        </section>
+
+        <!-- PÁGINA 2: INTRODUCCIÓN -->
+        <section id="tab-intro" class="page-section">
+            <div class="main-heading-decor">
+                <h2>¿De qué trata?</h2>
+            </div>
+            <div class="premium-glass-card">
+                <p style="font-size: 17px; line-height: 1.8; margin-bottom: 20px; color: #3d2734; font-weight: 500;">
+                    <strong>"El Sabor Que Nos Une"</strong> es una iniciativa con un profundo y legítimo **propósito social**. Nos constituimos como un comedor solidario juvenil diseñado para combatir activamente el desamparo alimentario en Reynosa.
+                </p>
+                <p style="font-size: 16px; line-height: 1.8; color: #57414e;">
+                    Nuestro objetivo directo es ofrecer desayuno y comida de alta calidad nutricional a personas en situación de calle o familias de escasos recursos que no cuentan con solvencia económica para alimentarse diariamente. Sumamos esfuerzos, recolectamos alimentos frescos y demostramos que los jóvenes del <strong>Plantel 22</strong> somos el cambio.
+                </p>
+            </div>
+        </section>
+
+        <!-- PÁGINA 3: FILOSOFÍA -->
+        <section id="tab-filosofia" class="page-section">
+            <div class="main-heading-decor">
+                <h2>Cultura Corporativa</h2>
+            </div>
+            <div class="grid-layout-3x">
+                <div class="premium-glass-card">
+                    <div class="icon-box-3d">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    </div>
+                    <h3 style="font-size: 22px; font-weight: 900; color: #4A1E35; margin-bottom: 12px;">Misión</h3>
+                    <p style="font-size: 14px; color: #5d4854; line-height: 1.6;">Ofrecer platos preparados de alta calidad, combinando tradición e innovación, mediante un servicio eficiente, higiénico y accesible que satisfaga las necesidades de nuestros beneficiarios y aporte bienestar directo.</p>
+                </div>
+                <div class="premium-glass-card">
+                    <div class="icon-box-3d" style="background: var(--primary-grad); box-shadow: 0 8px 20px rgba(74, 30, 53, 0.3);">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </div>
+                    <h3 style="font-size: 22px; font-weight: 900; color: #7A3B5C; margin-bottom: 12px;">Visión</h3>
+                    <p style="font-size: 14px; color: #5d4854; line-height: 1.6;">Consolidarnos como una microempresa social de referencia, reconocida en el sector estudiantil y comunitario, destacando por la calidad, innovación y calidez humana de nuestros servicios, con miras a un crecimiento continuo y expansión de impacto.</p>
+                </div>
+                <div class="premium-glass-card">
+                    <div class="icon-box-3d" style="background: linear-gradient(135deg, #2ecc71, #27ae60); box-shadow: 0 8px 20px rgba(46,204,113,0.3);">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <h3 style="font-size: 22px; font-weight: 900; color: #27ae60; margin-bottom: 12px;">Objetivo</h3>
+                    <p style="font-size: 14px; color: #5d4854; line-height: 1.6;">Garantizar el acceso alimentario seguro a personas vulnerables, optimizando el rescate de mermas e integrando dinámicas lúdicas de financiamiento en el plantel escolar.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA 4: ORGANIGRAMA -->
+        <section id="tab-org" class="page-section">
+            <div class="main-heading-decor">
+                <h2>Estructura del Proyecto</h2>
+            </div>
+            <div class="org-dashboard">
+                <div class="org-ceo-card">
+                    <div class="org-tag-role" style="background:#ffffff; color:#4A1E35;">Directora General</div>
+                    <h3 style="font-size: 20px; font-weight: 900;">Ana María Hernández Pérez</h3>
+                    <p style="font-size: 11px; opacity: 0.8; margin-top: 5px; letter-spacing: 1px;">Coordinación y Estrategia</p>
+                </div>
+
+                <div class="org-grid-panels">
+                    <div class="org-panel-node">
+                        <span class="tag-role org-tag-role">Administración y Finanzas</span>
+                        <h4 style="margin-bottom: 4px;">Ivón Citlaly Gervasio J.</h4>
+                        <h4>Anahis G. Hernández F.</h4>
+                        <p style="font-size: 12px; color: #776670; margin-top: 8px;">Presupuestos y Rifas</p>
+                    </div>
+                    <div class="org-panel-node">
+                        <span class="tag-role org-tag-role" style="background:rgba(46, 204, 113, 0.15); color:#27ae60;">Cocina y Calidad</span>
+                        <h4 style="margin-bottom: 4px;">Cristian R. Flores C.</h4>
+                        <h4>Reynaldo A. Hernández H.</h4>
+                        <h4>Carlos Fernandez G.</h4>
+                        <h4>Erick E, Fornue R.</h4>
+                        <p style="font-size: 12px; color: #776670; margin-top: 8px;">Preparación e Higiene</p>
+                    </div>
+                    <div class="org-panel-node">
+                        <span class="tag-role org-tag-role" style="background:rgba(9, 132, 227, 0.15); color:#0984e3;">Logística y Reparto</span>
+                        <h4 style="margin-bottom: 4px;">Irvin Isacc Gonzales T.</h4>
+                        <h4>Mireya Marisol García M.</h4>
+                        <p style="font-size: 12px; color: #776670; margin-top: 8px;">Operación de Carrito Móvil</p>
+                    </div>
+                    <div class="org-panel-node">
+                        <span class="tag-role org-tag-role" style="background:rgba(214, 48, 49, 0.15); color:#d63031;">Comunicación</span>
+                        <h4 style="margin-bottom: 4px;">Eimy Yuliana Franco G.</h4>
+                        <h4>Ingrid Alexa González C.</h4>
+                        <p style="font-size: 12px; color: #776670; margin-top: 8px;">Marketing y Vinculación</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA 5: FODA JUVENIL -->
+        <section id="tab-foda" class="page-section">
+            <div class="main-heading-decor">
+                <h2>Matriz FODA Dinámica</h2>
+            </div>
+            <div class="foda-panel-grid">
+                <div class="foda-neon-box f">
+                    <h3>Fortalezas</h3>
+                    <ul>
+                        <li>Organización interna impecable.</li>
+                        <li>Empatía y juventud con visión de cambio.</li>
+                        <li>Estándares higiénicos impecables.</li>
+                    </ul>
+                </div>
+                <div class="foda-neon-box o">
+                    <h3>Oportunidades</h3>
+                    <ul>
+                        <li>Campañas virales de apoyo escolar.</li>
+                        <li>Sinergias con nuevos comercios.</li>
+                        <li>Capacitaciones externas de cocina.</li>
+                    </ul>
+                </div>
+                <div class="foda-neon-box d">
+                    <h3>Debilidades</h3>
+                    <ul>
+                        <li>Dependencia externa de abasto.</li>
+                        <li>Recursos monetarios iniciales bajos.</li>
+                        <li>Horario sujeto a clases de preparatoria.</li>
+                    </ul>
+                </div>
+                <div class="foda-neon-box a">
+                    <h3>Amenazas</h3>
+                    <ul>
+                        <li>Intermitencia en donativos comerciales.</li>
+                        <li>Variación de precios por inflación.</li>
+                        <li>Climas extremos para reparto en calle.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA 6: DONADORES Y SUSTENTABILIDAD -->
+        <section id="tab-donantes" class="page-section">
+            <div class="main-heading-decor">
+                <h2>Aliados y Financiamiento</h2>
+            </div>
+            <div class="flex-donors">
+                <div class="card-donor-neon">Supermercado Guajardo</div>
+                <div class="card-donor-neon sm">S-Mart</div>
+                <div class="card-donor-neon p22">Plantel 22 Estudiantes</div>
+            </div>
+            <div class="premium-glass-card" style="border-top: 6px solid #FF7E47;">
+                <h3 style="font-size: 24px; font-weight: 900; color: #D96B43; margin-bottom: 20px;">¿Cómo lograremos esta meta?</h3>
+                <p style="font-size: 15px; color: #44333c; line-height: 1.7; margin-bottom: 12px;">
+                    Nuestra sustentabilidad operativa corre a través de un círculo de corresponsabilidad comunitaria estructurado de la siguiente forma:
+                </p>
+                <p style="font-size: 14.5px; color: #55444e; margin-bottom: 10px;">
+                    &bull; <strong>Alianzas Alimentarias:</strong> Convenios directos de recolección de merma de verduras y productos básicos con los supermercados locales <em>Guajardo</em> y <em>S-Mart</em>.
+                </p>
+                <p style="font-size: 14.5px; color: #55444e; margin-bottom: 10px;">
+                    &bull; <strong>Comunidad Escolar Activa:</strong> El <em>Plantel 22</em> habilitará un punto permanente para recibir donativos en dinero o alimentos no perecederos por parte de alumnos y docentes.
+                </p>
+                <p style="font-size: 14.5px; color: #55444e;">
+                    &bull; <strong>Autogestión por Rifas:</strong> Nuestro departamento de administración ejecutará rifas y sorteos mensuales abiertos al público general para recaudar el capital operativo del gas y los desechables térmicos biodegradables.
+                </p>
+            </div>
+        </section>
+
+        <!-- PÁGINA 7: MENÚS CON TABS ESTILO APP -->
+        <section id="tab-menu" class="page-section">
+            <div class="main-heading-decor">
+                <h2>Menús e Impacto Alimentario</h2>
+            </div>
+            
+            <div class="pill-tabs-container">
+                <button class="pill-tab-btn" onclick="openMenuDayTab('lun', this)">Lunes</button>
+                <button class="pill-tab-btn active-pill" onclick="openMenuDayTab('mie', this)">Miércoles</button>
+                <button class="pill-tab-btn" onclick="openMenuDayTab('vie', this)">Viernes</button>
+                <button class="pill-tab-btn" onclick="openMenuDayTab('dom', this)">Domingo</button>
+            </div>
+
+            <!-- MENU LUNES -->
+            <div id="panel-menu-lun" class="panel-menu-block">
+                <div class="food-item-premium-card">
+                    <span class="time-floating-tag">08:00 AM - 10:00 AM</span>
+                    <div class="lbl-category">Desayuno energético</div>
+                    <div class="food-main-name">Huevito a la Mexicana con Frijoles</div>
+                    <div class="food-desc-p">Huevos revueltos cocinados con tomate fresco, cebolla, chile picado, guarnición de frijoles refritos y tortillas de maíz.</div>
+                </div>
+                <div class="food-item-premium-card lunch-theme">
+                    <span class="time-floating-tag">12:00 PM - 03:00 PM</span>
+                    <div class="lbl-category">Comida reconfortante</div>
+                    <div class="food-main-name">Caldo de Pollo con Verduras Huasteco</div>
+                    <div class="food-desc-p">Sopa caliente con piezas de pollo, zanahoria, calabacitas, papas, servida con porción de arroz blanco y agua de limón.</div>
+                </div>
+            </div>
+
+            <!-- MENU MIÉRCOLES (DÍA CLAVE SOLICITADO) -->
+            <div id="panel-menu-mie" class="panel-menu-block active-panel-block">
+                <div class="food-item-premium-card" style="border-left-color: #FF7E47; background:#fffbf9;">
+                    <span class="time-floating-tag" style="background:var(--accent-grad)">08:00 AM - 10:00 AM</span>
+                    <div class="lbl-category" style="color:#FF7E47;">Desayuno Requerido</div>
+                    <div class="food-main-name">Pan dulce con Atole Calientito</div>
+                    <div class="food-desc-p">Exquisitas conchas y piezas de pan dulce tradicional acompañadas de un vaso de atole espeso de sabor casero ideal para la mañana.</div>
+                    <div class="badge-user-request">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        Menú Especial Solicitado
+                    </div>
+                </div>
+                <div class="food-item-premium-card lunch-theme" style="border-left-color: #7A3B5C; background:#faf6f8;">
+                    <span class="time-floating-tag" style="background:var(--primary-grad)">12:00 PM - 03:00 PM</span>
+                    <div class="lbl-category" style="color:#7A3B5C;">Comida Requerida</div>
+                    <div class="food-main-name">Sándwich con Ensalada de Coditos</div>
+                    <div class="food-desc-p">Sándwich clásico de jamón y queso preparado con lechuga fresca, servido junto a una cremosa ensalada fría de pasta tipo coditos y agua de jamaica natural.</div>
+                    <div class="badge-user-request" style="color:#7A3B5C; border-color:#7A3B5C; background:#fbf7f9;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        Menú Especial Solicitado
+                    </div>
+                </div>
+            </div>
+
+            <!-- MENU VIERNES -->
+            <div id="panel-menu-vie" class="panel-menu-block">
+                <div class="food-item-premium-card">
+                    <span class="time-floating-tag">08:00 AM - 10:00 AM</span>
+                    <div class="lbl-category">Desayuno tradicional</div>
+                    <div class="food-main-name">Chilaquiles Verdes con Queso</div>
+                    <div class="food-desc-p">Totopos crujientes de maíz bañados en salsa verde de tomatillo, espolvoreados con queso fresco, crema y una taza de té aromático.</div>
+                </div>
+                <div class="food-item-premium-card lunch-theme">
+                    <span class="time-floating-tag">12:00 PM - 03:00 PM</span>
+                    <div class="lbl-category">Comida nutritiva</div>
+                    <div class="food-main-name">Picadillo Casero de Res</div>
+                    <div class="food-desc-p">Carne molida de res guisada con cubitos de papas, zanahorias y chícharos en salsa roja, acompañada de arroz y agua de horchata.</div>
+                </div>
+            </div>
+
+            <!-- MENU DOMINGO -->
+            <div id="panel-menu-dom" class="panel-menu-block">
+                <div class="food-item-premium-card">
+                    <span class="time-floating-tag">08:00 AM - 10:00 AM</span>
+                    <div class="lbl-category">Desayuno de domingo</div>
+                    <div class="food-main-name">Enfrijoladas del Comedor</div>
+                    <div class="food-desc-p">Tortillas dobladas sumergidas en una suave y tersa salsa de frijoles negros sazonados, terminadas con queso cotija y café calientito.</div>
+                </div>
+                <div class="food-item-premium-card lunch-theme">
+                    <span class="time-floating-tag">12:00 PM - 03:00 PM</span>
+                    <div class="lbl-category">Comida dominical</div>
+                    <div class="food-main-name">Sopa de Lentejas Especial</div>
+                    <div class="food-desc-p">Guisado abundante y espeso de lentejas con trozos sazonados de plátano macho frito, jitomate, cebolla y agua fresca de tamarindo.</div>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 El Sabor Que Nos Une &bull; Impacto Social Estudiantil &bull; Plantel 22</p>
+    </footer>
+
+    <script>
+        // Navegación entre las pestañas del menú principal (Secciones)
+        function changeTab(sectionId, btnElement) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active-section');
+            });
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            document.getElementById(sectionId).classList.add('active-section');
+            btnElement.classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Navegación interna del cronograma de menús de comida por días
+        function openMenuDayTab(dayId, tabElement) {
+            document.querySelectorAll('.panel-menu-block').forEach(panel => {
+                panel.classList.remove('active-panel-block');
+            });
+            document.querySelectorAll('.pill-tab-btn').forEach(tab => {
+                tab.classList.remove('active-pill');
+            });
+
+            document.getElementById('panel-menu-' + dayId).classList.add('active-panel-block');
+            tabElement.classList.add('active-pill');
+        }
+    </script>
+</body>
+</html>
